@@ -94,7 +94,7 @@
           <input id="password" v-model="form.password" class="form-input" type="password" placeholder="请输入密码" />
         </div>
       </template>
-      <button type="submit" class="submit-btn">下一步</button>
+      <button type="submit" class="submit-btn">{{ activeTab === 'password' ? '登录' : '下一步' }}</button>
     </form>
     <!-- 底部协议 -->
     <p class="agreement">
@@ -195,9 +195,9 @@ async function handleSubmit() {
     if (!form.account || !form.password) return alert('请输入账号和密码')
     // TODO: 调用登录接口
     submitting.value = true
-    console.log('用户账号密码登录', {account: form, password: form.password})
+    console.log('用户账号密码登录', {account: form.account, password: form.password})
     try {
-      await userStore.login('password', {account: form, password: form.password})
+      await userStore.login('password', {account: form.account, password: form.password})
       router.push({ name: 'home' })
     } catch (e) {
       alert(e.message || '登录失败')
